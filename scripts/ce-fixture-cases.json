@@ -1,0 +1,544 @@
+{
+  "logoSha256": "8c0ac59afcf707e8838bc71c070eebf42fc3256d28426d7140dd85c5266cd4d7",
+  "cases": [
+    {
+      "name": "submit_once",
+      "action": "generate_video",
+      "input": {
+        "prompt": "A sailboat"
+      },
+      "route": "/luma/videos",
+      "request": {
+        "action": "generate",
+        "async": true,
+        "prompt": "A sailboat",
+        "loop": false,
+        "enhancement": true
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+          "trace_id": "fixture-original-trace"
+        }
+      },
+      "expected": {
+        "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+        "trace_id": "fixture-original-trace",
+        "status": "submitted"
+      },
+      "error": null
+    },
+    {
+      "name": "pending_original",
+      "action": "get_task",
+      "input": {
+        "reference": "c823e997-ace8-422a-a59a-7480aace2d56"
+      },
+      "route": "/luma/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "c823e997-ace8-422a-a59a-7480aace2d56"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "c823e997-ace8-422a-a59a-7480aace2d56",
+          "trace_id": "fixture-original-trace",
+          "finished_at": null
+        }
+      },
+      "expected": {
+        "status": "pending",
+        "reference": "c823e997-ace8-422a-a59a-7480aace2d56",
+        "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+        "trace_id": "fixture-original-trace",
+        "video_id": "",
+        "video_url": "",
+        "thumbnail_url": "",
+        "video_width": null,
+        "video_height": null,
+        "error_code": ""
+      },
+      "error": null
+    },
+    {
+      "name": "succeeded_original",
+      "action": "get_task",
+      "input": {
+        "reference": "c823e997-ace8-422a-a59a-7480aace2d56"
+      },
+      "route": "/luma/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "c823e997-ace8-422a-a59a-7480aace2d56"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "c823e997-ace8-422a-a59a-7480aace2d56",
+          "trace_id": "fixture-original-trace",
+          "finished_at": 1700000000,
+          "response": {
+            "success": true,
+            "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+            "state": "completed",
+            "video_id": "video-fixture",
+            "video_url": "https://example.test/video.mp4",
+            "thumbnail_url": "https://example.test/thumb.jpg",
+            "video_width": 1360,
+            "video_height": 752
+          }
+        }
+      },
+      "expected": {
+        "status": "completed",
+        "reference": "c823e997-ace8-422a-a59a-7480aace2d56",
+        "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+        "trace_id": "fixture-original-trace",
+        "video_id": "video-fixture",
+        "video_url": "https://example.test/video.mp4",
+        "thumbnail_url": "https://example.test/thumb.jpg",
+        "video_width": 1360,
+        "video_height": 752,
+        "error_code": ""
+      },
+      "error": null
+    },
+    {
+      "name": "submit_frames",
+      "action": "generate_video",
+      "input": {
+        "prompt": "The scene moves",
+        "start_image_url": "https://example.test/start.png",
+        "end_image_url": "https://example.test/end.png",
+        "aspect_ratio": "9:16",
+        "loop": true,
+        "enhancement": false,
+        "callback_url": "https://example.test/callback"
+      },
+      "route": "/luma/videos",
+      "request": {
+        "action": "generate",
+        "async": true,
+        "prompt": "The scene moves",
+        "loop": true,
+        "enhancement": false,
+        "aspect_ratio": "9:16",
+        "end_image_url": "https://example.test/end.png",
+        "callback_url": "https://example.test/callback",
+        "start_image_url": "https://example.test/start.png"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+          "trace_id": "fixture-original-trace"
+        }
+      },
+      "expected": {
+        "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+        "trace_id": "fixture-original-trace",
+        "status": "submitted"
+      },
+      "error": null
+    },
+    {
+      "name": "extend_by_id",
+      "action": "extend_video",
+      "input": {
+        "source_type": "video_id",
+        "source": "video-fixture",
+        "prompt": "Continue forward",
+        "end_image_url": "https://example.test/end.png"
+      },
+      "route": "/luma/videos",
+      "request": {
+        "action": "extend",
+        "async": true,
+        "video_id": "video-fixture",
+        "loop": false,
+        "enhancement": true,
+        "end_image_url": "https://example.test/end.png",
+        "prompt": "Continue forward"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+          "trace_id": "fixture-original-trace"
+        }
+      },
+      "expected": {
+        "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+        "trace_id": "fixture-original-trace",
+        "status": "submitted"
+      },
+      "error": null
+    },
+    {
+      "name": "extend_by_url",
+      "action": "extend_video",
+      "input": {
+        "source_type": "video_url",
+        "source": "https://example.test/source.mp4"
+      },
+      "route": "/luma/videos",
+      "request": {
+        "action": "extend",
+        "async": true,
+        "video_url": "https://example.test/source.mp4",
+        "loop": false,
+        "enhancement": true
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+          "trace_id": "fixture-original-trace"
+        }
+      },
+      "expected": {
+        "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+        "trace_id": "fixture-original-trace",
+        "status": "submitted"
+      },
+      "error": null
+    },
+    {
+      "name": "batch_mixed",
+      "action": "get_tasks",
+      "input": {
+        "ids": "[\"c823e997-ace8-422a-a59a-7480aace2d56\",\"8bf89ead-a847-4407-b641-a9ce658f5cb3\",\"293231c3-3838-49df-a05e-5880d6365b0d\",\"92955e72-3808-4277-9caa-6e39c6873dd0\"]"
+      },
+      "route": "/luma/tasks",
+      "request": {
+        "action": "retrieve_batch",
+        "ids": [
+          "c823e997-ace8-422a-a59a-7480aace2d56",
+          "8bf89ead-a847-4407-b641-a9ce658f5cb3",
+          "293231c3-3838-49df-a05e-5880d6365b0d",
+          "92955e72-3808-4277-9caa-6e39c6873dd0"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "count": 3,
+          "items": [
+            {
+              "id": "92955e72-3808-4277-9caa-6e39c6873dd0",
+              "trace_id": "fixture-failed",
+              "finished_at": 1700000000,
+              "response": {
+                "success": false,
+                "task_id": "92955e72-3808-4277-9caa-6e39c6873dd0",
+                "error": {
+                  "code": "content_rejected",
+                  "message": "private detail"
+                }
+              }
+            },
+            {
+              "id": "8bf89ead-a847-4407-b641-a9ce658f5cb3",
+              "trace_id": "fixture-pending",
+              "finished_at": null
+            },
+            {
+              "id": "c823e997-ace8-422a-a59a-7480aace2d56",
+              "trace_id": "fixture-original-trace",
+              "finished_at": 1700000000,
+              "response": {
+                "success": true,
+                "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+                "state": "completed",
+                "video_id": "video-fixture",
+                "video_url": "https://example.test/video.mp4",
+                "thumbnail_url": "https://example.test/thumb.jpg",
+                "video_width": 1360,
+                "video_height": 752
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "items": [
+          {
+            "status": "completed",
+            "reference": "c823e997-ace8-422a-a59a-7480aace2d56",
+            "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+            "trace_id": "fixture-original-trace",
+            "video_id": "video-fixture",
+            "video_url": "https://example.test/video.mp4",
+            "thumbnail_url": "https://example.test/thumb.jpg",
+            "video_width": 1360,
+            "video_height": 752,
+            "error_code": ""
+          },
+          {
+            "status": "pending",
+            "reference": "8bf89ead-a847-4407-b641-a9ce658f5cb3",
+            "task_id": "8bf89ead-a847-4407-b641-a9ce658f5cb3",
+            "trace_id": "fixture-pending",
+            "video_id": "",
+            "video_url": "",
+            "thumbnail_url": "",
+            "video_width": null,
+            "video_height": null,
+            "error_code": ""
+          },
+          {
+            "status": "unresolved",
+            "reference": "293231c3-3838-49df-a05e-5880d6365b0d",
+            "task_id": "",
+            "trace_id": "",
+            "video_id": "",
+            "video_url": "",
+            "thumbnail_url": "",
+            "video_width": null,
+            "video_height": null,
+            "error_code": ""
+          },
+          {
+            "status": "failed",
+            "reference": "92955e72-3808-4277-9caa-6e39c6873dd0",
+            "task_id": "92955e72-3808-4277-9caa-6e39c6873dd0",
+            "trace_id": "fixture-failed",
+            "video_id": "",
+            "video_url": "",
+            "thumbnail_url": "",
+            "video_width": null,
+            "video_height": null,
+            "error_code": "content_rejected"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "failed_task",
+      "action": "get_task",
+      "input": {
+        "reference": "92955e72-3808-4277-9caa-6e39c6873dd0"
+      },
+      "route": "/luma/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "92955e72-3808-4277-9caa-6e39c6873dd0"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "92955e72-3808-4277-9caa-6e39c6873dd0",
+          "trace_id": "fixture-failed",
+          "finished_at": 1700000000,
+          "response": {
+            "success": false,
+            "task_id": "92955e72-3808-4277-9caa-6e39c6873dd0",
+            "error": {
+              "code": "content_rejected",
+              "message": "private detail"
+            }
+          }
+        }
+      },
+      "expected": {
+        "status": "failed",
+        "reference": "92955e72-3808-4277-9caa-6e39c6873dd0",
+        "task_id": "92955e72-3808-4277-9caa-6e39c6873dd0",
+        "trace_id": "fixture-failed",
+        "video_id": "",
+        "video_url": "",
+        "thumbnail_url": "",
+        "video_width": null,
+        "video_height": null,
+        "error_code": "content_rejected"
+      },
+      "error": null
+    },
+    {
+      "name": "unresolved_task",
+      "action": "get_task",
+      "input": {
+        "reference": "293231c3-3838-49df-a05e-5880d6365b0d"
+      },
+      "route": "/luma/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "293231c3-3838-49df-a05e-5880d6365b0d"
+      },
+      "response": {
+        "status": 200,
+        "body": {}
+      },
+      "expected": {
+        "status": "unresolved",
+        "reference": "293231c3-3838-49df-a05e-5880d6365b0d",
+        "task_id": "",
+        "trace_id": "",
+        "video_id": "",
+        "video_url": "",
+        "thumbnail_url": "",
+        "video_width": null,
+        "video_height": null,
+        "error_code": ""
+      },
+      "error": null
+    },
+    {
+      "name": "mismatched_task",
+      "action": "get_task",
+      "input": {
+        "reference": "8bf89ead-a847-4407-b641-a9ce658f5cb3"
+      },
+      "route": "/luma/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "8bf89ead-a847-4407-b641-a9ce658f5cb3"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "c823e997-ace8-422a-a59a-7480aace2d56",
+          "trace_id": "fixture-original-trace",
+          "finished_at": null
+        }
+      },
+      "expected": null,
+      "error": "did not match"
+    },
+    {
+      "name": "invalid_image",
+      "action": "generate_video",
+      "input": {
+        "prompt": "Move",
+        "start_image_url": "http://example.test/start.png"
+      },
+      "route": "/luma/videos",
+      "request": null,
+      "response": {
+        "status": 200,
+        "body": null
+      },
+      "expected": null,
+      "error": "valid HTTPS"
+    },
+    {
+      "name": "invalid_batch",
+      "action": "get_tasks",
+      "input": {
+        "ids": "[\"c823e997-ace8-422a-a59a-7480aace2d56\",\"c823e997-ace8-422a-a59a-7480aace2d56\"]"
+      },
+      "route": "/luma/tasks",
+      "request": null,
+      "response": {
+        "status": 200,
+        "body": null
+      },
+      "expected": null,
+      "error": "only once"
+    },
+    {
+      "name": "rate_limit_once",
+      "action": "generate_video",
+      "input": {
+        "prompt": "A red boat"
+      },
+      "route": "/luma/videos",
+      "request": {
+        "action": "generate",
+        "async": true,
+        "prompt": "A red boat",
+        "loop": false,
+        "enhancement": true
+      },
+      "response": {
+        "status": 429,
+        "body": {
+          "error": "private upstream detail"
+        }
+      },
+      "expected": null,
+      "error": "HTTP 429"
+    },
+    {
+      "name": "missing_task_id",
+      "action": "generate_video",
+      "input": {
+        "prompt": "A blue boat"
+      },
+      "route": "/luma/videos",
+      "request": {
+        "action": "generate",
+        "async": true,
+        "prompt": "A blue boat",
+        "loop": false,
+        "enhancement": true
+      },
+      "response": {
+        "status": 200,
+        "body": {}
+      },
+      "expected": null,
+      "error": "Check request history"
+    },
+    {
+      "name": "mismatched_terminal",
+      "action": "get_task",
+      "input": {
+        "reference": "293231c3-3838-49df-a05e-5880d6365b0d"
+      },
+      "route": "/luma/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "293231c3-3838-49df-a05e-5880d6365b0d"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "293231c3-3838-49df-a05e-5880d6365b0d",
+          "trace_id": "fixture-original",
+          "finished_at": 1,
+          "response": {
+            "success": true,
+            "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+            "state": "completed",
+            "video_url": "https://example.test/video.mp4"
+          }
+        }
+      },
+      "expected": null,
+      "error": "did not match"
+    },
+    {
+      "name": "batch_mismatch",
+      "action": "get_tasks",
+      "input": {
+        "ids": "[\"293231c3-3838-49df-a05e-5880d6365b0d\"]"
+      },
+      "route": "/luma/tasks",
+      "request": {
+        "action": "retrieve_batch",
+        "ids": [
+          "293231c3-3838-49df-a05e-5880d6365b0d"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "count": 1,
+          "items": [
+            {
+              "id": "c823e997-ace8-422a-a59a-7480aace2d56",
+              "trace_id": "fixture-original-trace",
+              "finished_at": null
+            }
+          ]
+        }
+      },
+      "expected": null,
+      "error": "did not match"
+    }
+  ]
+}
